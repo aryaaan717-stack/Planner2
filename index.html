@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis Planner 2027</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:760px;padding:12px 12px 80px;font-family:system-ui,-apple-system,sans-serif;color:#2b2540;background:linear-gradient(160deg,#ffeef8,#eef3ff 50%,#fff6e5) fixed}
+button{font:inherit;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.9)}
+input,select,textarea{font:inherit;padding:9px;border:2px solid #e6e0f5;border-radius:12px;background:#fff;min-width:0;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#a99cf0}
+textarea,input[type=text]{width:100%}
+.top{display:flex;align-items:center;gap:10px;padding:14px;border-radius:20px;color:#fff;margin-bottom:12px;background:linear-gradient(120deg,#7F77DD,#D4537E,#EF9F27,#7F77DD);background-size:300% 300%;animation:flow 8s ease infinite;box-shadow:0 8px 20px rgba(127,119,221,.35)}
+@keyframes flow{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.top h1{margin:0;font-size:19px}
+.top .hd{font-size:12px;opacity:.95;margin-top:2px}
+#mic{width:50px;height:50px;border-radius:50%;border:0;font-size:22px;background:rgba(255,255,255,.3);color:#fff;flex-shrink:0}
+#mic.on{background:#1D9E75;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(29,158,117,.7)}100%{box-shadow:0 0 0 16px rgba(29,158,117,0)}}
+.top select{padding:6px;border-radius:10px;border:0;background:rgba(255,255,255,.9)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;padding:10px 2px;border-radius:14px;border:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.07);font-weight:600}
+.tab.on{background:linear-gradient(135deg,#7F77DD,#D4537E);color:#fff;transform:translateY(-2px)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.nav .t{font-size:18px;font-weight:700;text-align:center}
+.view{animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(80,60,140,.08);overflow-x:auto;animation:up .5s ease both}
+.lbl{font-weight:700;margin-bottom:10px;font-size:15px}
+.hero{display:flex;align-items:center;gap:16px}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;background:conic-gradient(#D4537E calc(var(--p)*1%),#eee 0);display:grid;place-items:center;position:relative;flex-shrink:0;transition:.6s}
+.ring::before{content:'';position:absolute;inset:9px;background:#fff;border-radius:50%}
+.ring span{position:relative;font-weight:800;font-size:17px}
+.big{font-size:18px;font-weight:700}.sm{font-size:13px;color:#776f93;margin-top:4px}
+.slot{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;margin-bottom:8px;background:#faf8ff;border-left:6px solid #7F77DD;animation:up .4s ease both}
+.slot .tm{font-size:12px;color:#6b6388;width:92px;flex-shrink:0;font-weight:600}
+.slot .tt{flex:1}
+.chip{display:inline-block;font-size:10px;color:#fff;padding:1px 8px;border-radius:10px;margin-top:3px}
+.done{text-decoration:line-through;opacity:.5}
+.ib{background:none;border:0;font-size:18px;padding:3px 5px}
+.add{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.go{padding:10px 18px;border-radius:12px;border:0;color:#fff;font-weight:700;background:linear-gradient(135deg,#7F77DD,#D4537E)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0ecfa}
+.row:last-child{border:0}
+.hb{width:38px;height:38px;border-radius:50%;border:3px solid;background:#fff;font-size:16px;color:#fff;padding:0}
+.hb.on{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.badge{font-size:11px;color:#fff;padding:3px 9px;border-radius:12px;font-weight:600}
+.moods{display:flex;gap:8px}
+.moods button{font-size:26px;border:3px solid transparent;border-radius:14px;background:#f6f3ff;padding:4px 9px}
+.moods button.s{border-color:#D4537E;transform:scale(1.15)}
+.hg{display:grid;gap:4px;align-items:center;min-width:max-content;font-size:12px}
+.hg .n{white-space:nowrap;padding-right:6px}
+.hg .dh{text-align:center;color:#8a82a6;font-size:11px;cursor:pointer}
+.c{width:28px;height:28px;border-radius:8px;border:2px solid #ece7fa;background:#f3f0fb;padding:0;color:#fff;font-size:13px}
+.c.on{animation:pop .45s}
+.yb{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px}
+.tr{flex:1;height:18px;background:#f0ecfa;border-radius:9px;overflow:hidden}
+.f{height:100%;border-radius:9px;transition:width .8s}
+.chart{display:flex;align-items:flex-end;gap:12px;height:150px;padding-top:10px}
+.chart .b{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;font-weight:600}
+.bar{width:100%;border-radius:10px 10px 0 0;min-height:3px;animation:grow .8s ease both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.cf{position:fixed;top:-30px;font-size:24px;z-index:99;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2b2540;color:#fff;padding:10px 18px;border-radius:22px;font-size:13px;max-width:90%;text-align:center;z-index:100}
+</style></head><body>
+<div class="top">
+<button id="mic">🎤</button>
+<div style="flex:1"><h1>🤖 Jarvis Planner 2027</h1><div class="hd" id="heard">Tap the mic, then say "Jarvis, tick running"</div></div>
+<select id="lang"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="nav"><button id="pv">‹</button><div class="t" id="ht"></div><button id="nx">›</button></div>
+<div id="v"></div>
+<div id="toast" style="display:none"></div>
+<script>
+const K='jarvis2027';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const FULL=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const COL=['#7F77DD','#1D9E75','#D85A30','#D4537E','#378ADD','#BA7517','#639922','#E24B4A','#5DCAA5','#AFA9EC'];
+const CATS={Study:'#378ADD',Workout:'#D85A30',Work:'#7F77DD',Personal:'#1D9E75',Other:'#BA7517'};
+const $=id=>document.getElementById(id);
+let pop='';
+function tdy(){const d=new Date();return d.getFullYear()===2027?tk(d):'2027-01-01'}
+function tk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function pd(k){const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
+function ad(k,n){const d=pd(k);d.setDate(d.getDate()+n);return tk(d)}
+function mk(m,i){return '2027-'+String(m+1).padStart(2,'0')+'-'+String(i).padStart(2,'0')}
+function dim(m){return new Date(2027,m+1,0).getDate()}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.habits&&s.days)return s}catch(e){}
+ return{habits:[{n:'Running',e:'🏃'},{n:'Communication skills',e:'🗣️'},{n:'Confidence building',e:'💪'},{n:'Speaking practice',e:'🎤'},{n:'Reading',e:'📚'},{n:'Meditation',e:'🧘'}],days:{},tpl:[],cur:tdy(),tab:'day'}
+}
+let S=load();
+function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function gd(k){
+ if(!S.days[k])S.days[k]={h:{},s:S.tpl.map(x=>({s:x.s,e:x.e,t:x.t,c:x.c,d:false})),mood:null,sleep:'',notes:''};
+ return S.days[k];
+}
+function done(k,n){return !!(S.days[k]&&S.days[k].h[n])}
+function pct(keys){
+ let t=0,d=0;
+ keys.forEach(k=>S.habits.forEach(h=>{t++;if(done(k,h.n))d++}));
+ return t?Math.round(d*100/t):0;
+}
+function streak(n){
+ let b=0,r=0;const d=new Date(2027,0,1);
+ for(let i=0;i<365;i++){if(done(tk(d),n)){r++;if(r>b)b=r}else r=0;d.setDate(d.getDate()+1)}
+ return{c:r,b:b};
+}
+function wk(k){
+ const d=pd(k);d.setDate(d.getDate()-d.getDay());
+ const a=[];for(let i=0;i<7;i++){const e=new Date(d);e.setDate(e.getDate()+i);a.push(e)}
+ return a;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.display='none'},2600)}
+function burst(){
+ const em=['🎉','✨','⭐','🎊','💜','🔥'];
+ for(let i=0;i<28;i++){
+  const s=document.createElement('span');s.className='cf';s.textContent=em[i%em.length];
+  s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),3200);
+ }
+}
+['day','week','month','year'].forEach(t=>{
+ const b=document.createElement('button');b.className='tab';b.dataset.t=t;
+ b.textContent={day:'📅 Day',week:'🗓️ Week',month:'📆 Month',year:'🌟 Year'}[t];
+ b.onclick=()=>{S.tab=t;sv();R()};$('tabs').appendChild(b);
+});
+$('pv').onclick=()=>nav(-1);
+$('nx').onclick=()=>nav(1);
+function nav(n){
+ if(S.tab==='day')S.cur=ad(S.cur,n);
+ else if(S.tab==='week')S.cur=ad(S.cur,7*n);
+ else if(S.tab==='month'){const d=pd(S.cur);d.setDate(1);d.setMonth(d.getMonth()+n);if(d.getFullYear()===2027)S.cur=tk(d)}
+ sv();R();
+}
+function R(){
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+ const d=pd(S.cur);let t='';
+ if(S.tab==='day')t=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ else if(S.tab==='week')t='Week of '+wk(S.cur)[0].toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ else if(S.tab==='month')t=MN[d.getMonth()]+' 2027';
+ else t='Year 2027';
+ $('ht').textContent=t;
+ if(S.tab==='day')rDay();else if(S.tab==='week')rWeek();else if(S.tab==='month')rMonth();else rYear();
+}
+function cell(k,i){
+ const h=S.habits[i],on=done(k,h.n),c=COL[i%10];
+ const p=(pop===k+'|'+i&&on)?' on':'';
+ return '<button class="c'+p+'" data-a="gc" data-k="'+k+'" data-i="'+i+'" style="'+(on?'background:'+c+';border-color:'+c:'')+'">'+(on?'✓':'')+'</button>';
+}
+function rDay(){
+ const k=S.cur,x=gd(k);
+ x.s.sort((a,b)=>a.s.localeCompare(b.s));
+ const hp=pct([k]);
+ const dh=S.habits.filter(h=>done(k,h.n)).length;
+ const ds=x.s.filter(p=>p.d).length;
+ const msg=hp===100?'Perfect day! 🎉':hp>=50?'Great going! 🔥':'Let us start! 🚀';
+ let h='<div class="view">';
+ h+='<div class="card hero"><div class="ring" style="--p:'+hp+'"><span>'+hp+'%</span></div><div><div class="big">'+msg+'</div><div class="sm">'+dh+'/'+S.habits.length+' habits · '+ds+'/'+x.s.length+' slots done</div></div></div>
